@@ -16,6 +16,44 @@ export function jobConfig(payload) {
 
 export const attemptCount = (config) => config.n_attempts ?? config.n_samples;
 
+/* Some Runta adapters leave all three usage fields empty in result.json.
+   ATIF includes cache reads in prompt tokens. Flywork's event log separates them. */
+export function agentUsage(trajectory, model) {
+  if (trajectory?.agent?.model_name != null && trajectory.agent.model_name !== model) throw new Error("Trajectory model mismatch");
+  const m = trajectory.final_metrics;
+  const counts = [m?.total_prompt_tokens, m?.total_cached_tokens, m?.total_completion_tokens];
+  if (!counts.every((n) => Number.isSafeInteger(n) && n >= 0) || counts[1] > counts[0]) {
+    throw new Error("Invalid agent token totals");
+  }
+  const [input_tokens, cache_tokens, output_tokens] = counts;
+  return { input_tokens, cache_tokens, output_tokens };
+}
+
+export function flyworkUsage(log) {
+  const turns = new Set();
+  let started = 0, last;
+  let input_tokens = 0, cache_tokens = 0, output_tokens = 0;
+  for (const line of log.split("\n")) {
+    if (!line.trim()) continue;
+    const { type, turn } = JSON.parse(line);
+    last = type;
+    if (type === "turn_started") started++;
+    if (type !== "turn_completed") continue;
+    const u = turn.usage;
+    if (turn.turn_index == null || turns.has(turn.turn_index) ||
+        ![u?.input_tokens, u?.cache_read_tokens, u?.output_tokens].every((n) => Number.isSafeInteger(n) && n >= 0) ||
+        u.cache_creation_tokens || u.input_tokens + u.cache_read_tokens + u.output_tokens !== u.total_tokens) {
+      throw new Error("Invalid Flywork turn usage");
+    }
+    turns.add(turn.turn_index);
+    input_tokens += u.input_tokens + u.cache_read_tokens;
+    cache_tokens += u.cache_read_tokens;
+    output_tokens += u.output_tokens;
+  }
+  if (!turns.size || started !== turns.size || last !== "run_completed") return null;
+  return { input_tokens, cache_tokens, output_tokens };
+}
+
 /* Newer Runta dashboards return the first slice again if the cursor is omitted. */
 export async function runtaTrials(get) {
   const trials = [], ids = new Set();

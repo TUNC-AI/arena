@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { attemptCount, firstGraded, jobConfig, liteTrials, runtaTrials } from "../scripts/submission-utils.mjs";
+import { agentUsage, attemptCount, firstGraded, flyworkUsage, jobConfig, liteTrials, runtaTrials } from "../scripts/submission-utils.mjs";
 import { boards, INFRA, LITE, PASS, TRIAL_FIELDS } from "../src/lite.js";
 import { methodRows } from "../src/method.js";
 import { reviewData, reviewHTML } from "../src/review.js";
@@ -9,6 +9,24 @@ import { reviewData, reviewHTML } from "../src/review.js";
 const read = (name) => JSON.parse(readFileSync(new URL("../data/" + name, import.meta.url)));
 const data = read("lite.json"), manifest = read("submissions.json");
 const all = boards(data);
+
+test("agent usage includes cached input once and rejects incomplete or inconsistent logs", () => {
+  const final_metrics = { total_prompt_tokens: 100, total_cached_tokens: 90, total_completion_tokens: 20 };
+  const expected = { input_tokens: 100, cache_tokens: 90, output_tokens: 20 };
+  const record = { agent: { model_name: "kimi-k3" }, final_metrics };
+  assert.deepEqual(agentUsage(record, "kimi-k3"), expected);
+  assert.throws(() => agentUsage(record, "glm-5.3"), /model mismatch/);
+  assert.throws(() => agentUsage({ final_metrics: { ...final_metrics, total_cached_tokens: 101 } }), /token totals/);
+  const turn = { turn_index: 1, usage: { input_tokens: 10, cache_read_tokens: 90, output_tokens: 20, total_tokens: 120 } };
+  const log = (...entries) => entries.map((entry) => JSON.stringify(entry)).join("\n");
+  const start = { type: "turn_started" }, done = { type: "turn_completed", turn }, end = { type: "run_completed" };
+  assert.deepEqual(flyworkUsage(log(start, done, end)), expected);
+  assert.equal(flyworkUsage(log(start, done)), null);
+  assert.equal(flyworkUsage(log(start, done, start, end)), null);
+  assert.throws(() => flyworkUsage(log(start, done, start, done, end)), /turn usage/);
+  turn.usage.total_tokens = 30;
+  assert.throws(() => flyworkUsage(log(start, done, end)), /turn usage/);
+});
 
 test("Hub inline and byte-length configuration records support both attempt fields", () => {
   for (const name of ["n_attempts", "n_samples"]) {
@@ -82,7 +100,7 @@ test("the 1214 run is separate and reviewed 1017 results use the current job", (
     return [h.successful, h.scored];
   };
   assert.deepEqual(counts(latest, "tunc-cli"), [96, 99]);
-  assert.deepEqual(counts(prior, "flywork"), [83, 100]);
+  assert.deepEqual(counts(prior, "flywork"), [90, 100]);
   assert.deepEqual(counts(prior, "mindshub-anton"), [85, 98]);
   for (const m of ["all", prior]) {
     assert.ok(!entries(m).some((h) => h.id === "tunc-cli"));
@@ -91,18 +109,36 @@ test("the 1214 run is separate and reviewed 1017 results use the current job", (
   assert.match(JSON.stringify(methodRows(data, latest)), /Harbor CLI/);
 });
 
-test("review accounts for every submission through #75 once, matching per-model verifier and adjusted counts", () => {
+test("December 18 scores include only the current submission for each model", () => {
+  const { groups, unranked } = reviewData(all, manifest);
+  const current = Object.fromEntries(groups.flatMap((g) => g.rows).filter((r) => +r.run.pr.split("/").at(-1) > 75)
+    .map((r) => [r.run.pr.split("/").at(-1), [r.score.successful, r.score.scored]]));
+  assert.deepEqual(current, {
+    76: [90, 100], 78: [83, 100], 79: [90, 99], 80: [83, 100], 81: [91, 100],
+    84: [90, 100], 85: [82, 100], 86: [86, 100], 87: [89, 100], 88: [84, 100], 89: [81, 100],
+    90: [92, 100], 91: [93, 99], 92: [84, 100], 93: [97, 99], 94: [89, 100],
+  });
+  for (const [n, status] of [[54, "Superseded"], [56, "Superseded"], [65, "Withdrawn"], [77, "Withdrawn"], [82, "Pending"], [83, "Pending"]]) {
+    assert.equal(unranked.find((r) => r.sources.some((s) => s.endsWith("/" + n)))?.status, status);
+  }
+  const pooled = all.find((b) => b.all).harnesses.map((h) => h.id);
+  for (const id of ["arcus", "hya", "suzent"]) assert.ok(pooled.includes(id));
+  assert.ok(!pooled.includes("flywork") && !data.harnesses.some((h) => h.id === "dwoagent"));
+  assert.equal(reviewHTML(all, manifest, "../").match(/Second model/g)?.length, 2);
+});
+
+test("review accounts for every submission through #94 once, matching per-model verifier and adjusted counts", () => {
   const { groups, unranked } = reviewData(all, manifest);
   const rows = groups.flatMap((g) => g.rows);
   const links = [...rows.map((r) => r.run.pr), ...unranked.flatMap((r) => r.sources)];
-  const ids = links.map((link) => Number(link.split("/").at(-1))).filter((n) => n <= 75);
+  const ids = links.map((link) => Number(link.split("/").at(-1))).filter((n) => n <= 94);
   const other = [23, 42, 55, 61, 66, 67, 68, 71, 75];
-  assert.deepEqual(ids.sort((a, b) => a - b), Array.from({ length: 75 }, (_, i) => i + 1).filter((i) => !other.includes(i)));
+  assert.deepEqual(ids.sort((a, b) => a - b), Array.from({ length: 94 }, (_, i) => i + 1).filter((i) => !other.includes(i)));
   const at = Object.fromEntries(TRIAL_FIELDS.map((field, i) => [field, i]));
   const html = reviewHTML(all, manifest, "../");
-  assert.match(html, /id="run-56"/);
+  assert.match(html, /id="source-56"/);
   assert.match(html, /id="source-46"/);
-  assert.match(html, /id="run-65"/);
+  assert.match(html, /id="source-65"/);
   assert.match(html, /separate counts for reasoning tokens/);
   assert.ok(!html.includes("\u2014"));
   for (const { h, run, score, flags, raw } of rows) {

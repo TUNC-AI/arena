@@ -4,19 +4,19 @@
    dashboard's trial list counts only uncached input), and the rollouts that Runta's retries replaced, so a reviewer
    can see what each retry discarded.
 
-   node scripts/snapshot-runta.mjs https://<port>-<runtime>.runta.dev/jobs/<job id> data/submissions/<file>.json */
+   node scripts/snapshot-runta.mjs https://<port>-<runtime>.runta.dev/jobs/<job id> data/submissions/<file>.json [--agent-usage] */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { liteTrials, runtaTrials } from "./submission-utils.mjs";
+import { agentUsage, flyworkUsage, liteTrials, runtaTrials } from "./submission-utils.mjs";
 
 const [link, out] = process.argv.slice(2);
 const m = /^(https:\/\/[^/]+\.runta\.dev)\/jobs\/([0-9a-f-]{36})$/.exec(link || "");
 if (!m || !out) throw new Error("usage: snapshot-runta.mjs https://<host>.runta.dev/jobs/<job id> <out.json>");
 const [, origin, id] = m;
-async function get(p) {
+async function get(p, text = false) {
   for (let tries = 1; ; tries++) {
     const res = await fetch(`${origin}/api/jobs/${id}${p}`);
-    if (res.ok) return res.json();
+    if (res.ok) return text ? res.text() : res.json();
     if (tries === 4) throw new Error(`${res.status} ${origin}/api/jobs/${id}${p}`);
     await new Promise((r) => setTimeout(r, 2000 * tries));
   }
@@ -32,20 +32,39 @@ const digests = JSON.parse(readFileSync(new URL("./lite-digests.json", import.me
 const list = liteTrials(config, await runtaTrials(get), digests);
 const result = (rid) => get(`/trials/${rid}/files/result.json`);
 const reward = (r) => r.verifier_result?.rewards?.reward ?? null;
+async function usage(r, id, t) {
+  const a = r.agent_result || {};
+  const counts = { input_tokens: a.n_input_tokens ?? null, cache_tokens: a.n_cache_tokens ?? null, output_tokens: a.n_output_tokens ?? null };
+  if (!process.argv.includes("--agent-usage") || Object.values(counts).some((v) => v != null)) return counts;
+  const files = `/trials/${id}/files/agent`;
+  let trajectory;
+  const flywork = t.agent_name?.startsWith("flywork-go-");
+  try {
+    trajectory = await get(files + "/trajectory.json");
+  } catch (error) {
+    if (!flywork) throw error;
+  }
+  if (flywork && trajectory?.final_metrics?.total_prompt_tokens == null) {
+    return flyworkUsage(await get(files + "/events.jsonl", true)) ?? counts;
+  }
+  const verified = agentUsage(trajectory, t.model_name);
+  if ((!r.agent_info?.version || r.agent_info.version === "unknown") &&
+      trajectory.agent?.name === t.agent_name && trajectory.agent?.version) {
+    verified.agent_version = trajectory.agent.version;
+  }
+  return verified;
+}
 const trials = await pool(list, 8, async (t) => {
   const r = await result(t.id);
   if (reward(r) !== t.reward) throw new Error(`${t.name}: result.json reward ${reward(r)}, list ${t.reward}`);
   const replaced = await pool(t.retry_ids.filter((x) => x !== t.id), 4, async (rid) => {
     const o = await result(rid);
-    const a = o.agent_result || {};
     return { id: rid, reward: reward(o), error_type: o.exception_info?.exception_type ?? null, started_at: o.started_at, finished_at: o.finished_at,
-      input_tokens: a.n_input_tokens ?? null, cache_tokens: a.n_cache_tokens ?? null, output_tokens: a.n_output_tokens ?? null };
+      ...await usage(o, rid, t) };
   });
-  const a = r.agent_result || {};
   return { id: t.id, name: t.name, task_name: t.task_name, task_digest: t.task_digest, agent_name: r.agent_info?.name ?? t.agent_name,
     agent_version: r.agent_info?.version ?? null, model_provider: t.model_provider, model_name: t.model_name, reward: t.reward,
-    error_type: t.error_type, started_at: t.started_at, finished_at: t.finished_at, input_tokens: a.n_input_tokens ?? null,
-    cache_tokens: a.n_cache_tokens ?? null, output_tokens: a.n_output_tokens ?? null, replaced };
+    error_type: t.error_type, started_at: t.started_at, finished_at: t.finished_at, ...await usage(r, t.id, t), replaced };
 });
 trials.sort((a, b) => a.task_name.localeCompare(b.task_name) || a.started_at.localeCompare(b.started_at));
 mkdirSync(path.dirname(out), { recursive: true });

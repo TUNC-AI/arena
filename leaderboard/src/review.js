@@ -27,6 +27,8 @@ export function reviewData(boards, manifest) {
 const source = (href, label = "#" + href.split("/").at(-1)) =>
   `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 
+const penalty = (f) => f.flag === 1 ? "Online lookup" : f.category === "model" ? "Second model" : "Chess engine";
+
 function runHTML({ h, run, score, raw, flags }, root) {
   const id = "run-" + run.pr.split("/").at(-1);
   const mark = h.logo ? `<img alt="" src="${root}static/${esc(h.logo)}">` : `<b style="background:${esc(h.color)}">${esc(h.label[0].toUpperCase())}</b>`;
@@ -41,7 +43,7 @@ function runHTML({ h, run, score, raw, flags }, root) {
       ${h.id === "nomos" && !score.priced ? "<p>The public results lack separate counts for reasoning tokens. We cannot calculate the cost.</p>" : ""}
       ${h.note ? `<p>${esc(h.note)}</p>` : ""}
       ${run.note ? `<p>${esc(run.note)}</p>` : ""}
-      ${flags.length ? `<ol>${flags.map((f) => `<li><strong>${esc(f.task)}</strong> · ${f.flag === 1 ? "Online lookup" : "Chess engine"} · <code>${esc(f.trial)}</code><br>${esc(f.reason)}</li>`).join("")}</ol>` : "<p>No passes received a penalty.</p>"}
+      ${flags.length ? `<ol>${flags.map((f) => `<li><strong>${esc(f.task)}</strong> · ${penalty(f)} · <code>${esc(f.trial)}</code><br>${esc(f.reason)}</li>`).join("")}</ol>` : "<p>No passes received a penalty.</p>"}
     </td></tr>`;
 }
 
@@ -49,15 +51,17 @@ export function reviewHTML(boards, manifest, root) {
   const { groups, unranked } = reviewData(boards, manifest);
   const rows = groups.flatMap((g) => g.rows), flags = rows.flatMap((r) => r.flags);
   const lookups = flags.filter((f) => f.flag === 1).length;
+  const models = flags.filter((f) => f.category === "model").length;
   const total = rows.reduce((n, r) => n + r.score.scored, 0);
   const excluded = unranked.reduce((n, r) => n + r.sources.length, 0);
   return `<div class="review">
     <div class="page-head"><h1>Submission review</h1><a href="#unranked">Unranked submissions ↓</a></div>
     <section class="card review-intro">
       <p><strong>${rows.length} runs</strong> · ${manifest.harnesses.length} harnesses · ${int(total)} scored attempts</p>
-      <p><strong>${flags.length} passes scored zero</strong> · ${lookups} online lookups · ${flags.length - lookups} engine uses</p>
+      <p><strong>${flags.length} passes scored zero</strong> · ${lookups} online lookups · ${flags.length - lookups - models} engine uses · ${models} trials with a second model</p>
       <details><summary>How scoring works</summary>
         <p>An online search for the exact task, hidden tests or answers scores zero. This rule applies even if the search finds nothing. The rule excludes general documentation, package downloads and searches that the system blocks locally. Use of Stockfish on the chess position also scores zero.</p>
+        <p>Each run measures one model. A trial scores zero if a second model performs part of the task, such as reading the code in the supplied image.</p>
         <p>We use the first grade for each attempt. We exclude system errors without a grade. We keep previous decisions when logs are missing.</p>
       </details>
     </section>

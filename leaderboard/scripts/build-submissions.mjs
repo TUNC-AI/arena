@@ -56,7 +56,12 @@ async function pagePayload(url) {
    every trial (one page of them) and whose configuration tab embeds the job config as JSON text. The payload
    encodes dates as "$D…" and a string starting with "$" as "$$…". */
 async function harborJob(url) {
-  const to = /NEXT_REDIRECT;[a-z]+;(\/orgs\/[^;]+\/jobs\/[0-9a-f-]{36});/.exec(await pagePayload(url));
+  // Hub sometimes serves an incomplete redirect page with HTTP 200.
+  let to;
+  for (let attempt = 0; attempt < 3 && !to; attempt++) {
+    if (attempt) await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+    to = /NEXT_REDIRECT;[a-z]+;(\/orgs\/[^;]+\/jobs\/[0-9a-f-]{36});/.exec(await pagePayload(url));
+  }
   if (!to) throw new Error(`${url}: no redirect to the job's org page`);
   const base = new URL(to[1], url).href, outcomesPage = await pagePayload(`${base}/outcomes`), at = outcomesPage.indexOf('"outcomes":');
   if (at < 0) throw new Error(`${base}/outcomes: no outcomes`);

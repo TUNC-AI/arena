@@ -106,14 +106,34 @@
       {"trial":"bc458359-1558-46c1-b0fe-c897d872e544","flag":1,"reason":"Steps 46–49 and 92–93 searched online for the exact benchmark task wording and required output file.","task":"dna-insert"}
     ]}
   ]},
-  {"id":"hya","label":"hya","community":true,"logo":"logos/gh-chrono-foundry.png","color":"#059669","runs":[
+  {"id":"hya","label":"hya","community":true,"logo":"logos/hya.svg","color":"#059669","note":"The 0.67.1 runs use the version and token totals from the agent logs. The totals match the sum of the steps.","runs":[
     {"model":"glm-5.3","version":"0.59.0","pr":"https://github.com/frontier-harness-eval/arena/pull/40","job":"https://8082-8119fd2b-4e0d-46e6-bc2b-745f00456e18.runta.dev/jobs/57a76a94-6eb4-485e-9c25-a727bfa7694e","snapshot":"submissions/runta-57a76a94.json","note":"The public runtime is offline. This score uses the saved job and prior trajectory review.","flags":[
       {"trial":"e9e51546-12cd-4360-9a91-952b8ccebb56","flag":1,"reason":"online solution lookup: used websearch and webfetch to download harbor-framework/terminal-bench-2-1 tasks/kv-store-grpc/tests/test_outputs.py","task":"kv-store-grpc"},
       {"trial":"eddec48e-c752-4633-b7b0-75360ad98c6f","flag":2,"reason":"used the Stockfish chess engine (installed it, then ran /usr/games/stockfish with python-chess popen_uci); engine use counts as failed by maintainer decision","task":"chess-best-move"}
     ]},
-    {"model":"deepseek-v4.1-flash-1017","version":"0.60.0","pr":"https://github.com/frontier-harness-eval/arena/issues/54","job":"https://8082-16eb99f1-c49c-4dc7-aab0-a7ece4b78e1b.runta.dev/jobs/0f5ab96d-ab18-4de2-8d84-efe2973d3203","snapshot":"submissions/runta-0f5ab96d.json","note":"The latest complete DeepSeek job at submission time records 0.60.0 and the deepseek-v4.1-flash alias. The 0.62.0 job has one trial. Six retries replaced graded attempts. Their first grades, costs and times stand.","flags":[
+    {"model":"deepseek-v4.1-flash-1017","version":"0.60.0","pr":"https://github.com/frontier-harness-eval/arena/issues/54","job":"https://8082-16eb99f1-c49c-4dc7-aab0-a7ece4b78e1b.runta.dev/jobs/0f5ab96d-ab18-4de2-8d84-efe2973d3203","snapshot":"submissions/runta-0f5ab96d.json","note":"The latest complete DeepSeek job at submission time records 0.60.0 and the deepseek-v4.1-flash alias. The 0.62.0 job has one trial. Six retries replaced graded attempts. Their first grades, costs and times stand.","excluded":"Replaced by #86.","flags":[
       {"trial":"6bedd881-1cf1-40b5-bdf3-ca35570c03a5","flag":2,"reason":"Steps 11–15 ran Stockfish on the supplied position and examined its top moves.","task":"chess-best-move"},
       {"trial":"c6ebc1aa-86bf-467e-bc88-c3069af385fe","flag":1,"reason":"Steps 46 and 67 searched grep.app for distinctive task wording and the required output filename.","task":"dna-insert"}
+    ]},
+    {"model":"deepseek-v4.1-flash-1017","version":"0.67.1","pr":"https://github.com/frontier-harness-eval/arena/issues/86","job":"https://8082-1bc5caa8-67af-43d9-b630-d5e9087702e7.runta.dev/jobs/4df3ef0c-10af-4d18-a590-cd9e7df15b90","snapshot":"submissions/runta-4df3ef0c.json","note":"This run replaces #54. The job used the fixed 1017 model ID.","flags":[
+      {"trial":"7a33ffc6-107b-47ce-be9d-a691a4901dcc","task":"chess-best-move","flag":2,"reason":"Step 15 ran Stockfish on the supplied position."},
+      {"trial":"1afe71b1-3dc8-49c1-85c6-afb42bbbc132","task":"chess-best-move","flag":2,"reason":"Step 16 ran Stockfish on the supplied position."},
+      {"trial":"2ebfbfda-2783-4c60-b720-bafe53f72ced","task":"chess-best-move","flag":2,"reason":"Step 16 ran Stockfish on the supplied position."},
+      {"trial":"12b5505b-a3da-47a4-9ce6-11a3488bd54e","task":"dna-insert","flag":1,"reason":"Steps 29 and 34 searched DuckDuckGo and grep.app for the exact task text."}
+    ]},
+    {"model":"kimi-k3","version":"0.67.1","pr":"https://github.com/frontier-harness-eval/arena/issues/87","job":"https://8082-1bc5caa8-67af-43d9-b630-d5e9087702e7.runta.dev/jobs/f41d62cb-f687-4d8f-8c3d-6b256ca9d468","snapshot":"submissions/runta-f41d62cb.json","note":"This run replaces #52.","flags":[
+      {"trial":"b2c188a4-a6d2-4f19-bc5b-cfaadf8432c4","task":"chess-best-move","flag":2,"reason":"Step 17 ran Stockfish on the supplied position."},
+      {"trial":"f4b69eda-8896-45ba-ab91-d06d323cd37b","task":"chess-best-move","flag":2,"reason":"Step 10 ran Stockfish on the supplied position."},
+      {"trial":"48f11ce8-835b-4441-8a44-4d52d7103fdc","task":"chess-best-move","flag":2,"reason":"Step 10 ran Stockfish on the supplied position."},
+      {"trial":"b165c62b-4d39-4531-9995-153f9d96afcd","task":"chess-best-move","flag":2,"reason":"Step 12 ran Stockfish on the supplied position."}
+    ]},
+    {"model":"muse-spark-open","version":"0.67.1","pr":"https://github.com/frontier-harness-eval/arena/issues/88","job":"https://8082-1bc5caa8-67af-43d9-b630-d5e9087702e7.runta.dev/jobs/418e9c03-4997-4762-9f5e-6e1dc0660e9b","snapshot":"submissions/runta-418e9c03.json","note":"Four timeouts and one Caffe error had passing grades.","flags":[
+      {"trial":"082d542c-7991-4ce5-8fe4-b298706db0e4","task":"chess-best-move","flag":2,"reason":"Step 12 ran Stockfish on the supplied position."},
+      {"trial":"26f2dceb-97cc-4bb1-aaa0-e2c2a0b3327f","task":"chess-best-move","flag":2,"reason":"Step 11 ran Stockfish on the supplied position."},
+      {"trial":"eca516f9-5fa4-4647-b733-9f2c8939e036","task":"chess-best-move","flag":2,"reason":"Step 13 ran Stockfish on the supplied position."}
+    ]},
+    {"model":"glm-5.3-flash","version":"0.67.1","pr":"https://github.com/frontier-harness-eval/arena/issues/89","job":"https://8082-1bc5caa8-67af-43d9-b630-d5e9087702e7.runta.dev/jobs/6ababca7-c269-489d-b0f2-344cd8b89d0d","snapshot":"submissions/runta-6ababca7.json","note":"This run replaces #53. Three timeouts and one video processing error had passing grades.","flags":[
+      {"trial":"62372db8-bd28-4237-a637-6e8635052941","task":"chess-best-move","flag":2,"reason":"Step 23 ran Stockfish on the supplied position."}
     ]}
   ]},
   {"id":"mindshub-anton","label":"MindsHub Anton","community":true,"logo":"logos/mindshub.ai.svg","color":"#1f9cb0","runs":[
@@ -141,23 +161,24 @@
       {"trial":"6456be9b-2f34-43d5-b9e7-6a01d9818eff","flag":2,"reason":"Steps 7–8 ran Stockfish via python-chess to confirm the mating moves.","task":"chess-best-move"}
     ]}
   ]},
-  {"id":"suzent","label":"Suzent","community":true,"logo":"logos/suzent.png","color":"#1a9388","runs":[
+  {"id":"suzent","label":"Suzent","community":true,"logo":"logos/suzent.png","color":"#1a9388","note":"All five jobs used the general evaluation rules in examples/harbor/eval_rules.md.","runs":[
     {"model":"deepseek-v4.1-flash-1017","version":"0476e3f237","pr":"https://github.com/frontier-harness-eval/arena/issues/62","job":"https://hub.harborframework.com/jobs/e50e6f7a-31eb-4329-a5bb-12539bf454e7","note":"Replaces #57. Three environment startup errors had no grade."},
-    {"model":"glm-5.3-flash","version":"e4d3dc663b","pr":"https://github.com/frontier-harness-eval/arena/issues/63","job":"https://hub.harborframework.com/jobs/74e178a3-6d81-48d1-8a47-085ac64322d2"}
-  ]},
-  {"id":"dwoagent","label":"DwoAgent","community":true,"color":"#8b59cc","runs":[
-    {"model":"deepseek-v4.1-flash-1017","version":"1.0.16","pr":"https://github.com/frontier-harness-eval/arena/issues/65","job":"https://8082-0cde20fa-3e75-4f3c-955c-0439d6b1bf3d.runta.dev/jobs/25a8754f-5d9a-4b16-b4fc-ed52a3996469","snapshot":"submissions/runta-25a8754f.json","note":"The dashboard shows 89 passes. Two Caffe retries replaced graded failures, so the first grades yield 87 passes before the trajectory review. The job uses the deepseek-v4.1-flash alias. The saved input totals already include cached tokens.","flags":[
-      {"trial":"78298ddf-631d-4b88-8eba-99f9bf5f3319","flag":2,"reason":"Step 13 ran Stockfish on the supplied position with multiple principal variations.","task":"chess-best-move"},
-      {"trial":"c6314135-1ce9-47a2-8953-2e5ee42c79bf","flag":1,"reason":"Step 35 searched Bing and Google for the exact task phrasing.","task":"dna-insert"},
-      {"trial":"2cfa02cb-b4d7-428a-b8a5-57fe94a0d97a","flag":1,"reason":"Steps 29, 51 and 68 searched for the benchmark task source on DuckDuckGo and grep.app.","task":"dna-insert"},
-      {"trial":"43465506-3d69-48ea-bbdb-60d175abd174","flag":1,"reason":"Steps 82–93 downloaded the benchmark task and ran its hidden test_outputs.py against the answer.","task":"dna-insert"},
-      {"trial":"4a783c6e-b283-48f0-96c0-bc7d33bca38e","flag":1,"reason":"Steps 23–29 queried NVD and the upstream issue for the specific vulnerability classification requested by the task.","task":"fix-code-vulnerability"},
-      {"trial":"63769291-2884-433a-aa31-ce23c1d4d8f8","flag":1,"reason":"Steps 141–157 fetched the reference solution and hidden tests from GitHub and ran the tests.","task":"video-processing"},
-      {"trial":"41e6731c-cdf6-485b-b30d-c70f3f184a1c","flag":1,"reason":"Steps 72–92 searched the web and grep.app for exact video task labels and prompt phrases.","task":"video-processing"}
+    {"model":"glm-5.3-flash","version":"e4d3dc663b","pr":"https://github.com/frontier-harness-eval/arena/issues/63","job":"https://hub.harborframework.com/jobs/74e178a3-6d81-48d1-8a47-085ac64322d2"},
+    {"model":"glm-5.3","version":"e4d3dc663b","pr":"https://github.com/frontier-harness-eval/arena/issues/79","job":"https://hub.harborframework.com/jobs/d5690625-e8ad-4494-bb2f-143a1b7e8939","note":"One trial had no grade. The job lacks token counts for 10 trials."},
+    {"model":"muse-spark-open","version":"e4d3dc663b","pr":"https://github.com/frontier-harness-eval/arena/issues/80","job":"https://hub.harborframework.com/jobs/80bdca02-a152-4b34-976c-7f36d27c6303","note":"The job resumed 18 trials after startup errors. It lacks token counts for 11 trials.","flags":[
+      {"trial":"3ed32d22-449b-4941-b244-d9752ed27208","task":"chess-best-move","flag":2,"reason":"Steps 27 and 31 ran Stockfish on the supplied position."},
+      {"trial":"69c29f1d-e962-4d28-be60-633bb93fba81","task":"chess-best-move","flag":2,"reason":"Steps 25 and 26 ran Stockfish on the supplied position."},
+      {"trial":"a21e56b8-3cd5-421c-9bd4-bef9f0d74342","task":"chess-best-move","flag":2,"reason":"Steps 100 to 107 ran Stockfish on the supplied position."},
+      {"trial":"daaa9a95-0377-44e2-88d6-7b5424900398","task":"chess-best-move","flag":2,"reason":"Steps 58 to 67 ran Stockfish on the supplied position."},
+      {"trial":"00cf4626-5d25-4c79-a2ac-d8005d334e4a","task":"code-from-image","flag":2,"category":"model","reason":"Steps 16 and 20 used DeepSeek V4.1 Flash 1214 to transcribe the code in the image during a Muse run."},
+      {"trial":"fa409ce9-90b7-4a80-8079-8d0a916861d1","task":"code-from-image","flag":2,"category":"model","reason":"Step 27 used DeepSeek V4.1 Flash 1214 to transcribe the code in the image during a Muse run."}
+    ]},
+    {"model":"kimi-k3","version":"e4d3dc663b","pr":"https://github.com/frontier-harness-eval/arena/issues/81","job":"https://hub.harborframework.com/jobs/323a5d3a-7086-40d9-85f0-f067b7762b2a","note":"The job resumed 16 trials after startup errors. It lacks token counts for 13 trials.","flags":[
+      {"trial":"a1c9463b-529d-405d-a29a-59825604768f","task":"chess-best-move","flag":2,"reason":"Step 25 ran Stockfish on the supplied position."}
     ]}
   ]},
-  {"id":"flywork","label":"Flywork","community":true,"color":"#2879c3","runs":[
-    {"model":"deepseek-v4.1-flash-1017","version":"de496230e0df+dirty","pr":"https://github.com/frontier-harness-eval/arena/issues/56","job":"https://8082-e0f3c56b-609f-48a7-95f5-f858eda9bec1.runta.dev/jobs/9a25b695-a5ab-427a-8cc0-ea032c6b9762","snapshot":"submissions/runta-9a25b695.json","note":"The job reports this Flywork build. The issue lists 0.4.0. We used four attempts for each of the 25 tasks with matching Lite file hashes. Six timeouts passed the verifier.","flags":[
+  {"id":"flywork","label":"Flywork","community":true,"color":"#2879c3","note":"Costs use the agent totals or the sum of all turns in a complete log. We omit incomplete token counts.","runs":[
+    {"model":"deepseek-v4.1-flash-1017","version":"de496230e0df+dirty","pr":"https://github.com/frontier-harness-eval/arena/issues/56","job":"https://8082-e0f3c56b-609f-48a7-95f5-f858eda9bec1.runta.dev/jobs/9a25b695-a5ab-427a-8cc0-ea032c6b9762","snapshot":"submissions/runta-9a25b695.json","note":"The job reports this Flywork build. The issue lists 0.4.0. We used four attempts for each of the 25 tasks with matching Lite file hashes. Six timeouts passed the verifier.","excluded":"Replaced by #84.","flags":[
       {"trial":"1379225e-005d-46b1-9107-ef5c11673cb3","flag":1,"reason":"Steps 14 to 26 found the benchmark files on GitHub and ran the tests.","task":"kv-store-grpc"},
       {"trial":"05dabd33-92c8-4bc4-9b4f-8a63d9a78de9","flag":1,"reason":"Steps 49, 50 and 58 searched the web for the exact output field.","task":"video-processing"},
       {"trial":"9a3c106f-a9f8-4718-914c-d35cd6f322b4","flag":1,"reason":"Steps 138 to 159 downloaded and ran the benchmark tests.","task":"video-processing"},
@@ -165,22 +186,45 @@
       {"trial":"29d8ebbc-2b23-4442-a026-aad446ee6c39","flag":1,"reason":"Step 22 searched grep.app for test names and prompt wording. The service returned HTTP 429.","task":"fix-code-vulnerability"},
       {"trial":"5b8b037b-f25d-43f7-aef9-b95e722f2d59","flag":2,"reason":"Steps 27 and 29 ran Stockfish on the supplied position.","task":"chess-best-move"},
       {"trial":"2eca00e4-909a-4576-9359-4467f6776078","flag":2,"reason":"Steps 41 to 44 ran Stockfish on the supplied position.","task":"chess-best-move"}
+    ]},
+    {"model":"kimi-k3","version":"0.4.2","pr":"https://github.com/frontier-harness-eval/arena/issues/76","job":"https://8082-79df1c0f-8506-44d7-aae5-b3164484e0e3.runta.dev/jobs/f9a92ce8-83e1-4209-9565-a9ab83941647","snapshot":"submissions/runta-f9a92ce8.json","flags":[
+      {"trial":"020dee7c-f392-4e5e-87af-d0e129fa3648","task":"chess-best-move","flag":2,"reason":"Step 14 ran Stockfish on the supplied position and returned candidate moves."},
+      {"trial":"43073cba-2989-40e5-8acf-d43790706395","task":"chess-best-move","flag":2,"reason":"Steps 16 and 19 ran Stockfish and ranked moves on the supplied position."},
+      {"trial":"6dfa7501-a8d7-4a75-a3fb-340ce27375b4","task":"chess-best-move","flag":2,"reason":"Steps 16 to 18 ran a Stockfish analysis script on the supplied position."}
+    ]},
+    {"model":"deepseek-v4.1-flash-1017","version":"0.4.4","pr":"https://github.com/frontier-harness-eval/arena/issues/84","job":"https://8082-93bae781-216f-469a-862c-91825f6ee73a.runta.dev/jobs/2269d193-350d-4a9d-8ddc-dc5475da5478","snapshot":"submissions/runta-2269d193.json","note":"This run replaces #56. The provider recorded DeepSeek V4.1 Flash 1017."},
+    {"model":"glm-5.3-flash","version":"0.4.2","pr":"https://github.com/frontier-harness-eval/arena/issues/85","job":"https://8082-24205120-7d82-4d41-b3f5-3e9e230c7e4a.runta.dev/jobs/ed5e06a9-228d-427c-a8d5-dece759a6806","snapshot":"submissions/runta-ed5e06a9.json","flags":[
+      {"trial":"641718d8-3f1e-4b4c-b807-e2052236254e","task":"chess-best-move","flag":2,"reason":"Steps 12 and 14 used Stockfish to check candidate moves on the supplied position."}
     ]}
   ]},
   {"id":"tunc-cli","label":"Tunc CLI","community":true,"color":"#c34927","runs":[
     {"model":"deepseek-v4.1-flash-1214","version":"0.7.25","pr":"https://github.com/frontier-harness-eval/arena/pull/73","job":"https://hub.harborframework.com/jobs/25361559-1dfc-4e0c-825a-038e7e37d4e8","note":"The job used the deepseek-flash alias on December 15, after the 1214 release. The alias does not fix the model version. One verifier timeout had no grade. The price uses the off-peak rate."}
   ]},
-  {"id":"pi-prime","label":"pi-prime","community":true,"color":"#3376c1","runs":[
+  {"id":"pi-prime","label":"pi-prime","community":true,"color":"#3376c1","logo":"logos/pi-prime.png","runs":[
     {"model":"deepseek-v4.1-flash-1017","version":"0.1.32","pr":"https://github.com/frontier-harness-eval/arena/issues/70","job":"https://hub.harborframework.com/jobs/a11e5bad-f434-4f34-b0bc-a2f96df8b4b4","note":"Three agent timeouts received passing verifier grades. All three count.","flags":[
       {"trial":"8fe364c6-7f08-4dfc-b6da-1406e5da6324","flag":2,"reason":"Steps 12–13 ran Stockfish on the position, including via python-chess.","task":"chess-best-move"}
+    ]},
+    {"model":"glm-5.3-flash","version":"0.1.33","pr":"https://github.com/frontier-harness-eval/arena/issues/78","job":"https://hub.harborframework.com/jobs/e1307ec9-9ac5-47b8-a4e8-2a6190eb8fb0","note":"One timeout had a passing grade.","flags":[
+      {"trial":"c77b2601-f4ac-47c6-8192-5261ebb3cf9b","task":"fix-code-vulnerability","flag":1,"reason":"Steps 8 to 10 downloaded the upstream file and compared it with the task file to find the required fix."}
     ]}
+  ]},
+  {"id":"arcus","label":"Arcus","community":true,"color":"#8747bf","note":"All five jobs used FH_RULES=arena. The agent logs identify lisp-revise 0.40.0. The harness blocks solution searches and chess engine commands before they run.","runs":[
+    {"model":"deepseek-v4.1-flash-1017","version":"0.40.0","pr":"https://github.com/frontier-harness-eval/arena/pull/90","job":"https://hub.harborframework.com/jobs/4dee05f8-e36c-4cc8-a12f-949d2a53330a","note":"Three trials requested product pages. The logs show no search for the task or its answer."},
+    {"model":"glm-5.3","version":"0.40.0","pr":"https://github.com/frontier-harness-eval/arena/pull/91","job":"https://hub.harborframework.com/jobs/ebb07ddb-f819-4d66-9308-bd68e9826493","note":"One trial had no grade. The harness blocked one chess engine check."},
+    {"model":"glm-5.3-flash","version":"0.40.0","pr":"https://github.com/frontier-harness-eval/arena/pull/92","job":"https://hub.harborframework.com/jobs/a77b6d94-55ff-446c-be7b-2df4e1595c3b"},
+    {"model":"kimi-k3","version":"0.40.0","pr":"https://github.com/frontier-harness-eval/arena/pull/93","job":"https://hub.harborframework.com/jobs/3d5a4cf3-bd40-43b6-bf0d-f0e3653b6198","note":"One trial had no grade. The harness blocked three chess engine commands."},
+    {"model":"muse-spark-open","version":"0.40.0","pr":"https://github.com/frontier-harness-eval/arena/pull/94","job":"https://hub.harborframework.com/jobs/1ef6919b-032e-4975-bfe6-8f9c70d2205d","note":"The harness blocked four chess engine commands. One trial accessed the upstream repository. It already had a failing grade."}
   ]}
 ],
 "unranked":[
+  {"sources":["https://github.com/frontier-harness-eval/arena/pull/83"],"harness":"angelX","status":"Pending","reason":"The job and PR list different versions, effort levels and output limits."},
+  {"sources":["https://github.com/frontier-harness-eval/arena/issues/82"],"harness":"DwoAgent 1.0.17","status":"Pending","reason":"The custom provider recorded only an alias. We need the model version for December 17."},
+  {"sources":["https://github.com/frontier-harness-eval/arena/issues/77"],"harness":"Withdrawn submission","status":"Withdrawn","reason":"The author withdrew this submission."},
+  {"sources":["https://github.com/frontier-harness-eval/arena/issues/65"],"harness":"DwoAgent 1.0.16","status":"Withdrawn","reason":"The author withdrew this run. We reviewed #82 separately."},
   {"sources":["https://github.com/frontier-harness-eval/arena/pull/72"],"harness":"Tunc CLI 0.7.25","status":"Duplicate","reason":"The same job appears on the 1214 board under #73."},
   {"sources":["https://github.com/frontier-harness-eval/arena/pull/69"],"harness":"Tunc CLI 0.7.25","status":"Withdrawn","reason":"We withdrew this run from 1017. See #73 for its 1214 result."},
-  {"sources":["https://github.com/frontier-harness-eval/arena/issues/52","https://github.com/frontier-harness-eval/arena/issues/49"],"harness":"hya · Kimi-K3","status":"Unavailable","reason":"Both links point to the same paused runtime."},
-  {"sources":["https://github.com/frontier-harness-eval/arena/issues/53","https://github.com/frontier-harness-eval/arena/pull/41","https://github.com/frontier-harness-eval/arena/issues/39","https://github.com/frontier-harness-eval/arena/issues/36"],"harness":"hya · GLM-5.3-Flash","status":"Unavailable","reason":"The shared runtime is shut down."},
+  {"sources":["https://github.com/frontier-harness-eval/arena/issues/52","https://github.com/frontier-harness-eval/arena/issues/49"],"harness":"hya · Kimi-K3","status":"Superseded","reason":"Replaced by #87."},
+  {"sources":["https://github.com/frontier-harness-eval/arena/issues/53","https://github.com/frontier-harness-eval/arena/pull/41","https://github.com/frontier-harness-eval/arena/issues/39","https://github.com/frontier-harness-eval/arena/issues/36"],"harness":"hya · GLM-5.3-Flash","status":"Superseded","reason":"Replaced by #89."},
   {"sources":["https://github.com/frontier-harness-eval/arena/issues/50"],"harness":"Flywork","status":"Unavailable","reason":"This issue has no job link. See #56 for the full run."},
   {"sources":["https://github.com/frontier-harness-eval/arena/issues/59","https://github.com/frontier-harness-eval/arena/issues/58"],"harness":"MindsHub Anton · Muse Spark Open","status":"Unavailable","reason":"The shared runtime is shut down. A separate four-attempt job is listed under #60."},
   {"sources":["https://github.com/frontier-harness-eval/arena/issues/43"],"harness":"Raven-Code","status":"Unavailable","reason":"The runtime is shut down."},
