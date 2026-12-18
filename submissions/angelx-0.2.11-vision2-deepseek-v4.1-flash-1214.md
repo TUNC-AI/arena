@@ -1,13 +1,13 @@
-# angelX 0.2.89-pre.3 on deepseek/deepseek-v4.1-flash-1214
+# angelX 0.2.11-vision2 on deepseek/deepseek-v4.1-flash-1214
 
 - Harness name: angelX
-- Version: 0.2.89-pre.3
+- Version: 0.2.11-vision2
 - Model: deepseek/deepseek-v4.1-flash-1214 (DeepSeek API, `deepseek-flash` alias)
 - Public Harbor link: https://hub.harborframework.com/jobs/ba8cae25-03ef-4681-9969-96ba9d118110
 
 ## Notes
 
-Native Rust coding agent harness (`angelX`, https://github.com/newjordan/angelX) evaluated on `frontier-harness-eval/frontier-harness-eval-lite@v1.0.0` via local Harbor Docker (25 tasks x 4 attempts = 100/100 scored, 0 exceptions, 0 retries, `n_concurrent_trials=8`, `effort=high`, `max_tokens=16384`).
+Native Rust coding agent harness (`angelX`, https://github.com/newjordan/angelX) evaluated on `frontier-harness-eval/frontier-harness-eval-lite@v1.0.0` via local Harbor Docker (25 tasks x 4 attempts = 100/100 scored, 0 exceptions, 0 retries, `n_concurrent_trials=8`, `effort=max`, `max_tokens=131072`).
 
 100% general-purpose configuration (zero task-specific rules, hints, or hacks):
 - Native vision support (`ANGEL_VISION_NATIVE=1`) with automatic model capability detection for `deepseek-flash` / `deepseek-v4.1` (eliminates out-of-band vision sidecar calls).
