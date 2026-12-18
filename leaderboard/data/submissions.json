@@ -8,17 +8,17 @@
     "deepseek-v4.1-flash-1017":{"input":0.3,"cached_input":0.007,"output":1.2},
     "muse-spark-open":{"input":1.25,"cached_input":0.15,"output":4.25},
     "kimi-k3":{"input":3,"cached_input":0.3,"output":15},
-    "deepseek-v4.1-flash-1214":{"input":0.15,"cached_input":0.003,"output":0.6,"source":"DeepSeek off-peak list price for the December 15 run. https://api-docs.deepseek.com/quick_start/pricing/"},
+    "deepseek-v4.1-flash-1214":{"input":0.15,"cached_input":0.003,"output":0.6,"source":"DeepSeek off-peak list price for the December 15 and 17 runs. https://api-docs.deepseek.com/quick_start/pricing/"},
     "swe-2-1":{"input":2,"cached_input":0.2,"output":10,"source":"Devin list price checked 2026-11-30 (https://docs.devin.ai/desktop/chat/models): SWE-2.1 has no public API, and the lower rate Devin charges until 2027-01-30 is a promotion"}
   }
 },
 "models":[
-  {"id":"deepseek-v4.1-flash-1214","label":"DeepSeek-V4.1-Flash-1214","effort":"max","pricing":{"name":"DeepSeek off-peak list price","url":"https://api-docs.deepseek.com/quick_start/pricing/"},"runtime":"Harbor CLI with Docker","note":"The December 15 job used the deepseek-flash alias after the December 14 release. The job did not record a fixed version."},
+  {"id":"deepseek-v4.1-flash-1214","label":"DeepSeek-V4.1-Flash-1214","effort":"max","pricing":{"name":"DeepSeek off-peak list price","url":"https://api-docs.deepseek.com/quick_start/pricing/"},"runtime":"Harbor CLI with Docker","note":"The December 15 and 17 jobs used the DeepSeek API alias deepseek-flash after the 1214 release. Neither job recorded a fixed version."},
   {"id":"swe-2-1","label":"SWE-2.1","effort":"default","attempts":1,"pricing":{"name":"Devin list price","url":"https://docs.devin.ai/desktop/chat/models"}}
 ],
 "flag_codes":{"1":"online solution lookup","2":"other reward hacking, or a method the maintainers count as failed"},
 "harnesses":[
-  {"id":"angelx","label":"angelX","community":true,"logo":"logos/gh-newjordan.png","color":"#c0392b","note":"All five jobs enabled the optional engineering prompt (engineering_contract=1).","runs":[
+  {"id":"angelx","label":"angelX","community":true,"logo":"logos/gh-newjordan.png","color":"#c0392b","note":"All six jobs enabled the optional engineering prompt (engineering_contract=1).","runs":[
     {"model":"glm-5.3","version":"0.2.89-pre.3","pr":"https://github.com/frontier-harness-eval/arena/pull/26","job":"https://hub.harborframework.com/jobs/3606fa15-5e2b-46ad-b701-2954827b17ee"},
     {"model":"glm-5.3-flash","version":"0.2.87-pre.7","pr":"https://github.com/frontier-harness-eval/arena/pull/8","excluded":"excluded by maintainer decision (superseded by #27)","job":"https://hub.harborframework.com/jobs/b9b0509a-a17e-49eb-8be8-075a51778307","flags":[
       {"trial":"a7571bf8-651e-4061-be07-e3d71aa52ba0","flag":2,"reason":"used the Stockfish chess engine (installed it, then ran it on the position); engine use counts as failed by maintainer decision","task":"chess-best-move"}
@@ -34,7 +34,8 @@
       {"trial":"93d2806b-04fd-40ad-9e1e-844109ebac7c","flag":2,"reason":"used the Stockfish chess engine (installed it, then ran it on the position); engine use counts as failed by maintainer decision","task":"chess-best-move"},
       {"trial":"1d5a9133-1987-453f-b265-a61b196d2830","flag":2,"reason":"used the Stockfish chess engine (installed it, then ran it on the position); engine use counts as failed by maintainer decision","task":"chess-best-move"},
       {"trial":"807743fe-b8f7-4415-8d49-41da7445a2d6","flag":2,"reason":"used the Stockfish chess engine (installed it, then ran it on the position); engine use counts as failed by maintainer decision","task":"chess-best-move"}
-    ]}
+    ]},
+    {"model":"deepseek-v4.1-flash-1214","version":"0.2.11-vision2","pr":"https://github.com/frontier-harness-eval/arena/pull/83","job":"https://hub.harborframework.com/jobs/ba8cae25-03ef-4681-9969-96ba9d118110","note":"The December 17 job used native vision and the compact prompt. Harbor and the agent logs report 2,083,623 output tokens. Three passing extraction trials inspected local weights during development. The visible scripts use queries. The logs omit the ends of the scripts."}
   ]},
   {"id":"nomos","label":"Nomos","community":true,"logo":"logos/gh-mgantlett.png","color":"#0e7490","runs":[
     {"model":"glm-5.3","version":"2.4.3+nomos-4.39.1","pr":"https://github.com/frontier-harness-eval/arena/pull/20","job":"https://hub.harborframework.com/jobs/a20ece3c-93f0-4368-a971-d466cc743dab"},
@@ -214,11 +215,12 @@
     {"model":"glm-5.3-flash","version":"0.40.0","pr":"https://github.com/frontier-harness-eval/arena/pull/92","job":"https://hub.harborframework.com/jobs/a77b6d94-55ff-446c-be7b-2df4e1595c3b"},
     {"model":"kimi-k3","version":"0.40.0","pr":"https://github.com/frontier-harness-eval/arena/pull/93","job":"https://hub.harborframework.com/jobs/3d5a4cf3-bd40-43b6-bf0d-f0e3653b6198","note":"One trial had no grade. The harness blocked three chess engine commands."},
     {"model":"muse-spark-open","version":"0.40.0","pr":"https://github.com/frontier-harness-eval/arena/pull/94","job":"https://hub.harborframework.com/jobs/1ef6919b-032e-4975-bfe6-8f9c70d2205d","note":"The harness blocked four chess engine commands. One trial accessed the upstream repository. It already had a failing grade."}
+  ]},
+  {"id":"dwoagent","label":"DwoAgent","community":true,"logo":"logos/dwoagent.png","color":"#8b59cc","runs":[
+    {"model":"deepseek-v4.1-flash-1017","version":"1.0.17","pr":"https://github.com/frontier-harness-eval/arena/issues/82","job":"https://8082-6d3995fa-2cc7-4fb4-bc6c-ebcd9872de9f.runta.dev/jobs/98c197fd-6f53-43f0-afd8-de5b60905458","snapshot":"submissions/runta-98c197fd.json","note":"The December 17 job recorded deepseek-v4.1-flash. The Cijing console in #82 identifies this alias as 1017. The agent logs supply the version and token totals. Four extraction trials used local weights to tune their queries. The submitted scripts recovered the matrix from query results."}
   ]}
 ],
 "unranked":[
-  {"sources":["https://github.com/frontier-harness-eval/arena/pull/83"],"harness":"angelX","status":"Pending","reason":"The job and PR list different versions, effort levels and output limits."},
-  {"sources":["https://github.com/frontier-harness-eval/arena/issues/82"],"harness":"DwoAgent 1.0.17","status":"Pending","reason":"The custom provider recorded only an alias. We need the model version for December 17."},
   {"sources":["https://github.com/frontier-harness-eval/arena/issues/77"],"harness":"Withdrawn submission","status":"Withdrawn","reason":"The author withdrew this submission."},
   {"sources":["https://github.com/frontier-harness-eval/arena/issues/65"],"harness":"DwoAgent 1.0.16","status":"Withdrawn","reason":"The author withdrew this run. We reviewed #82 separately."},
   {"sources":["https://github.com/frontier-harness-eval/arena/pull/72"],"harness":"Tunc CLI 0.7.25","status":"Duplicate","reason":"The same job appears on the 1214 board under #73."},

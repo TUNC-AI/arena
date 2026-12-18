@@ -49,7 +49,7 @@ async function usage(r, id, t) {
   }
   const verified = agentUsage(trajectory, t.model_name);
   if ((!r.agent_info?.version || r.agent_info.version === "unknown") &&
-      trajectory.agent?.name === t.agent_name && trajectory.agent?.version) {
+      t.agent_name && trajectory.agent?.name?.toLowerCase() === t.agent_name.toLowerCase() && trajectory.agent.version) {
     verified.agent_version = trajectory.agent.version;
   }
   return verified;

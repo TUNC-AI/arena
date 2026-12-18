@@ -92,7 +92,7 @@ test("the full Flywork job supplies exactly four matching attempts for each Lite
   }
 });
 
-test("the 1214 run is separate and reviewed 1017 results use the current job", () => {
+test("the two DeepSeek releases stay separate and use the reviewed jobs", () => {
   const latest = "deepseek-v4.1-flash-1214", prior = "deepseek-v4.1-flash-1017";
   const entries = (id) => all.find((b) => b.model === id).harnesses;
   const counts = (m, id) => {
@@ -100,6 +100,11 @@ test("the 1214 run is separate and reviewed 1017 results use the current job", (
     return [h.successful, h.scored];
   };
   assert.deepEqual(counts(latest, "tunc-cli"), [96, 99]);
+  assert.deepEqual(counts(latest, "angelx"), [91, 100]);
+  assert.deepEqual(counts(prior, "angelx"), [92, 100]);
+  assert.deepEqual(counts("all", "angelx"), [446, 499]);
+  assert.deepEqual(counts(prior, "dwoagent"), [92, 100]);
+  assert.ok(!entries(latest).some((h) => h.id === "dwoagent"));
   assert.deepEqual(counts(prior, "flywork"), [90, 100]);
   assert.deepEqual(counts(prior, "mindshub-anton"), [85, 98]);
   for (const m of ["all", prior]) {
@@ -109,21 +114,34 @@ test("the 1214 run is separate and reviewed 1017 results use the current job", (
   assert.match(JSON.stringify(methodRows(data, latest)), /Harbor CLI/);
 });
 
+test("DwoAgent uses the new job, the provider alias and inclusive agent totals", () => {
+  const h = data.harnesses.find((h) => h.id === "dwoagent");
+  assert.equal(h.version, "1.0.17");
+  assert.deepEqual(h.submissions.map((s) => s.pr.split("/").at(-1)), ["82"]);
+  const snapshot = read("submissions/runta-98c197fd.json");
+  assert.equal(snapshot.source, h.submissions[0].job);
+  assert.equal(snapshot.trials.length, 100);
+  assert.ok(snapshot.trials.every((t) => t.agent_version === h.version && t.model_name === "deepseek-v4.1-flash"));
+  const sum = (key) => snapshot.trials.reduce((n, t) => n + t[key], 0);
+  assert.deepEqual(["input_tokens", "cache_tokens", "output_tokens"].map(sum), [114676645, 109271040, 3005632]);
+});
+
 test("December 18 scores include only the current submission for each model", () => {
   const { groups, unranked } = reviewData(all, manifest);
   const current = Object.fromEntries(groups.flatMap((g) => g.rows).filter((r) => +r.run.pr.split("/").at(-1) > 75)
     .map((r) => [r.run.pr.split("/").at(-1), [r.score.successful, r.score.scored]]));
   assert.deepEqual(current, {
     76: [90, 100], 78: [83, 100], 79: [90, 99], 80: [83, 100], 81: [91, 100],
+    82: [92, 100], 83: [91, 100],
     84: [90, 100], 85: [82, 100], 86: [86, 100], 87: [89, 100], 88: [84, 100], 89: [81, 100],
     90: [92, 100], 91: [93, 99], 92: [84, 100], 93: [97, 99], 94: [89, 100],
   });
-  for (const [n, status] of [[54, "Superseded"], [56, "Superseded"], [65, "Withdrawn"], [77, "Withdrawn"], [82, "Pending"], [83, "Pending"]]) {
+  for (const [n, status] of [[54, "Superseded"], [56, "Superseded"], [65, "Withdrawn"], [77, "Withdrawn"]]) {
     assert.equal(unranked.find((r) => r.sources.some((s) => s.endsWith("/" + n)))?.status, status);
   }
   const pooled = all.find((b) => b.all).harnesses.map((h) => h.id);
   for (const id of ["arcus", "hya", "suzent"]) assert.ok(pooled.includes(id));
-  assert.ok(!pooled.includes("flywork") && !data.harnesses.some((h) => h.id === "dwoagent"));
+  assert.ok(!pooled.includes("flywork") && !pooled.includes("dwoagent"));
   assert.equal(reviewHTML(all, manifest, "../").match(/Second model/g)?.length, 2);
 });
 
