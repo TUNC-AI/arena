@@ -36,6 +36,8 @@ async function usage(r, id, t) {
   const a = r.agent_result || {};
   const counts = { input_tokens: a.n_input_tokens ?? null, cache_tokens: a.n_cache_tokens ?? null, output_tokens: a.n_output_tokens ?? null };
   if (!process.argv.includes("--agent-usage") || Object.values(counts).some((v) => v != null)) return counts;
+  // Installation failed before the agent could write a trajectory.
+  if (reward(r) == null && r.exception_info?.exception_type === "HarnessInstallError") return counts;
   const files = `/trials/${id}/files/agent`;
   let trajectory;
   const flywork = t.agent_name?.startsWith("flywork-go-");
